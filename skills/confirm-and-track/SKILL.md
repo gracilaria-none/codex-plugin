@@ -1,24 +1,40 @@
 ---
 name: confirm-and-track
-description: Use for multi-step coding, installation, or repository work where a clear scope, ordered plan, prior-art check, and visible progress will prevent rework.
+description: 对每份执行计划先征得用户明确确认，范围变化时重新确认，全程逐项更新进度。适用于编写或修改代码、文件操作、安装配置、运行测试、排查问题、仓库操作及其他需要实际执行的任务，包括单步任务。纯问答和查询已有进度无需另起计划。
 ---
 
-# Confirm, plan, research, track
+# 先确认计划，再执行并跟踪进度
 
-Use this skill for multi-step work with meaningful scope or intermediate results. Keep simple questions and small, clearly specified edits lightweight.
+每份执行任务都按以下七步进行。简单任务可以缩短表述，不能省略步骤。与其他技能配合时，先完成本流程的确认，再开展计划中的操作。用用户的语言沟通。
 
-## Establish the task
+## 1. 复述需求
 
-Summarize the requested outcome, scope, and acceptance criteria when doing so will clarify the work. Surface assumptions that could change the deliverable. Ask a focused question only when the answer materially affects the result or the user explicitly requested confirmation. Do not add approval gates to actions the user has already authorized.
+简明说明目标、范围、交付物和验收标准。指出会影响结果的假设，必要时先澄清。将需求和计划合并在第 4 步请用户确认，避免重复询问。
 
-## Plan and track
+## 2. 只读检查现状和已有方案
 
-For multi-step work, make a short ordered checklist of verifiable outcomes. Use the active task tracker when one is available. Otherwise, share concise progress updates and keep the checklist current. Mark work complete as it is finished, and identify a blocker as soon as it affects the outcome.
+仅做制订计划所必需的只读检查，查看相关代码、文件、现有工具和文档，说明可以复用什么。没有相关材料时说明情况。若检查本身就是任务交付内容，或需要运行项目、写入、对外传输数据等操作，将其列入待确认的计划。确认前不得提前执行任务、启动后台作业或委派执行。
 
-## Check for existing solutions
+## 3. 展示任务清单
 
-Before creating or installing a skill, plugin, package, or other reusable code, inspect the current project, available tools, and relevant documentation for an existing solution. Reuse it when it fits. If creating something new, explain the relevant alternatives and why they do not meet the request.
+向用户展示有序、可核验的清单，写明涉及的对象、拟做的操作、验证方式及可能的外部影响。标明当前状态和待确认事项。每项都要能判断是否完成，单步任务可用一行计划。
 
-## Finish the requested work
+## 4. 暂停，等待用户明确确认
 
-Carry the plan through the normal entry point and verify the requested behavior when verification is in scope. Report what was delivered, where it lives, what you checked, and any material limitations. Do not describe unverified behavior as working.
+展示完整计划后明确询问是否按该计划执行，标记“等待确认”并停下。只有用户看到计划后明确同意该计划（例如“确认执行”“按这个计划做”或选择对应确认选项），才能开始第 5 步。最初的任务请求、沉默、超时、预选项、澄清回答和工具权限批准均不能代替计划确认。没有交互控件时直接在对话中询问并等待下一条回复。
+
+每份计划确认一次。已确认范围内的步骤、常规重试和验证连续执行，不逐项重复询问。若用户要求调整或执行中发现需要改变范围、交付物、操作对象或外部影响，先暂停，列出已完成项和变化，展示修订后的计划，重新等待确认。不得沿用其他任务的确认。用户拒绝或取消时停止，说明当前状态。
+
+## 5. 执行并实时更新进度
+
+按已确认的清单依次执行。从第 1 步起保持进度对用户可见。每项开始、完成、受阻、恢复或暂停时立即更新状态，注明已完成数、当前项和下一步。优先使用用户可见的任务跟踪工具，工具不可用或状态对用户不可见时，直接在对话中发送简短更新。相邻的完成与开始可合并在同一条更新中。
+
+长时间运行时，约每分钟报告一次可观察到的新进展。遇到阻碍立即说明影响和下一步。没有新结果时如实说明仍在等待，不能虚构进度、提前标记完成或只在最后补发清单。
+
+## 6. 验证结果
+
+逐项对照验收标准，执行计划内的测试或核对。记录实际结果，区分通过、失败和未验证。范围内可修复的问题修复后复验，需要扩大范围则返回第 4 步。无法验证时说明原因和影响。
+
+## 7. 汇报结果和遗留问题
+
+更新最终清单，简明列出已交付内容及位置、验证证据、未完成项与遗留风险。没有遗留问题时明示。不得把未验证的行为描述为已通过。
